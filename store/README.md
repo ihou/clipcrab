@@ -1,5 +1,7 @@
 # 上架 Chrome 应用商店
 
+1.0.0 已于 2026-12-01 提交审核（项目 ID `kipmkdppihablekhneclkdidbfdlpaco`，通过后自动发布）。下面是当时的做法，更新版本时照做即可。
+
 这个目录是上架要用到的全部素材，不会被打进安装包。第一次上架必须在开发者后台手动完成（商店的 API 不能创建新项目），按下面的顺序做，大约 15 分钟。
 
 ## 准备
@@ -14,14 +16,14 @@
 
 ## 商品详情
 
-5. 语言选「中文（简体）」，把 `listing.zh-CN.md` 里的「详细说明」粘贴进去，类别按其中建议选择。主页网址填 `https://ihou.github.io/clipcrab/`，支持网址填 `https://github.com/ihou/clipcrab/issues`。
-6. 上传 `screenshots/zh-CN/` 下的 5 张截图，按文件名顺序。
+5. 默认语言是英语：把 `listing.en.md` 里的 Description 粘贴进去，类别选「工具」。主页网址填 `https://ihou.github.io/clipcrab/`，支持网址填 `https://github.com/ihou/clipcrab/issues`。
+6. 上传商店图标 `../icons/icon128.png`，并把 `screenshots/en/` 下的 5 张截图按文件名顺序传到「全球通用的屏幕截图」。
 7. 上传 `promo-small-440x280.png`（小宣传图）和 `promo-marquee-1400x560.png`（大横幅，可选）。
-8. 把语言切到英文，用 `listing.en.md` 和 `screenshots/en/` 再填一遍。
+8. 把编辑语言切到「中文（中国）」，粘贴 `listing.zh-CN.md` 里的「详细说明」，把 `screenshots/zh-CN/` 下的 5 张截图传到「以当地语言显示的屏幕截图」。
 
 ## 隐私权规范
 
-9. 按 `privacy-practices.md` 逐栏粘贴：单一用途、每个权限的理由、远程代码选「否」、数据使用勾选「网站内容」并确认三条声明。
+9. 按 `privacy-practices.md` 逐栏粘贴：单一用途、每个权限的理由、数据使用勾选「网站内容」并确认三条声明。后台只为必需权限提供理由栏，可选的站点访问权限写在 `declarativeNetRequestWithHostAccess` 那一栏里。
 10. 隐私政策网址填 `https://ihou.github.io/clipcrab/privacy.html`。
 
 ## 分发
