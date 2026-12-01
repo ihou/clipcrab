@@ -1,5 +1,5 @@
 {
-  "extName": { "message": "ClipCrab 剪藏 — 网页正文一键存为 PDF" },
+  "extName": { "message": "ClipCrab — Clip any article to a beautiful PDF" },
   "extDesc": { "message": "一键提取任意网页的正文（X/推特长文与线程、公众号、知乎、掘金等），排成漂亮的版面，保存为 PDF 或 Markdown。全部在本地完成。" },
   "actionTitle": { "message": "用 ClipCrab 剪藏此页（Alt+Shift+S）" },
   "cmdClip": { "message": "剪藏当前页面" },

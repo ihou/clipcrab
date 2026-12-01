@@ -4,7 +4,7 @@
 
 ## 名称（来自安装包，不用填）
 
-ClipCrab 剪藏 — 网页正文一键存为 PDF
+ClipCrab — Clip any article to a beautiful PDF（名称在所有语言下都用英文）
 
 ## 简短说明（来自安装包，不用填）
 
