@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClipCrab</title>
+<meta property="og:site_name" content="DailyNotes">
+<link rel="icon" href="../../icons/icon48.png">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body class="welcome">
+
+<div class="blocked" id="blocked" hidden>
+  <strong data-i18n="w.blockedTitle"></strong>
+  <span data-i18n="w.blockedBody"></span>
+</div>
+
+<header class="hero">
+  <div class="brand"><img src="../../icons/icon.svg" width="44" height="44" alt=""><span>ClipCrab</span></div>
+  <h1 data-i18n="w.title"></h1>
+  <p class="lede" data-i18n="w.lede"></p>
+  <div class="cta">
+    <button class="btn-primary" id="try"><span data-i18n="w.try"></span></button>
+    <div class="keys"><span data-i18n="w.or"></span> <kbd id="k1">⌥</kbd><kbd>⇧</kbd><kbd>S</kbd></div>
+  </div>
+  <ol class="steps">
+    <li><b>1</b><span data-i18n="w.step1"></span></li>
+    <li><b>2</b><span data-i18n="w.step2"></span></li>
+    <li><b>3</b><span data-i18n="w.step3"></span></li>
+  </ol>
+</header>
+
+<!-- A deliberately messy page: the demo is watching ClipCrab ignore all of this. -->
+<section class="demo" aria-label="demo">
+  <div class="demo-chrome"><i></i><i></i><i></i><span id="demo-url">daily-notes.example/reading/slow-web</span></div>
+  <div class="demo-page">
+    <nav class="demo-nav"><b>DailyNotes</b><a>首页</a><a>专栏</a><a>播客</a><a>关于</a><span class="demo-login">登录 / 注册</span></nav>
+    <div class="demo-banner" id="demo-ad1"></div>
+    <div class="demo-cols">
+      <article class="demo-article" id="demo-article"></article>
+      <aside class="demo-side" id="demo-side"></aside>
+    </div>
+    <div class="demo-cookie" id="demo-cookie"></div>
+  </div>
+</section>
+
+<section class="grid">
+  <div class="card"><h3 data-i18n="w.f1t"></h3><p data-i18n="w.f1"></p></div>
+  <div class="card"><h3 data-i18n="w.f2t"></h3><p data-i18n="w.f2"></p></div>
+  <div class="card"><h3 data-i18n="w.f3t"></h3><p data-i18n="w.f3"></p></div>
+  <div class="card"><h3 data-i18n="w.f4t"></h3><p data-i18n="w.f4"></p></div>
+  <div class="card"><h3 data-i18n="w.f5t"></h3><p data-i18n="w.f5"></p></div>
+  <div class="card"><h3 data-i18n="w.f6t"></h3><p data-i18n="w.f6"></p></div>
+</section>
+
+<footer class="foot">
+  <p data-i18n="w.pin"></p>
+  <a href="library.html" data-i18n="m.library"></a>
+</footer>
+
+<script src="../vendor/readability.js"></script>
+<script src="../core/i18n.js"></script>
+<script src="../core/crab.js"></script>
+<script src="../core/store.js"></script>
+<script src="../core/capture.js"></script>
+<script src="../core/sanitize.js"></script>
+<script src="../core/adapters.js"></script>
+<script src="../core/extract.js"></script>
+<script src="../content/clipper.js"></script>
+<script src="welcome.js"></script>
+</body>
+</html>

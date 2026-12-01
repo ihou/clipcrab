@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClipCrab — 网页正文，一键成为漂亮的 PDF</title>
+<meta name="description" content="ClipCrab is a Chrome extension that clips the article on any web page into a clean, beautifully typeset PDF or Markdown. Everything stays on your device.">
+<meta property="og:title" content="ClipCrab — Clip any article to a beautiful PDF">
+<meta property="og:description" content="One click locks onto the article, leaves the clutter behind and sets it on pages ready to print. Open source, nothing uploaded.">
+<meta property="og:image" content="https://ihou.github.io/clipcrab/assets/social.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<style>
+  :root { --paper: #fbf8f1; --ink: #27241f; --soft: #6f695f; --line: #e6e0d3; --crab: #e2452a; --crab-2: #ff7d50; --night: #1b1917; --card: #fffdf8; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  [lang="zh-CN"] .en, [lang="en"] .zh { display: none !important; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .serif { font-family: Georgia, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif; }
+
+  header { display: flex; align-items: center; gap: 12px; padding: 22px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 18px; text-decoration: none; margin-right: auto; }
+  .brand img { width: 30px; height: 30px; }
+  nav { display: flex; align-items: center; gap: 22px; font-size: 15px; }
+  nav a { text-decoration: none; color: var(--soft); }
+  nav a:hover { color: var(--ink); }
+  .lang { font: inherit; font-size: 13px; color: var(--soft); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+  .lang:hover { color: var(--ink); border-color: #cfc7b6; }
+
+  .hero { padding: 56px 0 28px; text-align: center; }
+  .hero h1 { font-size: clamp(34px, 6vw, 58px); line-height: 1.14; letter-spacing: -0.01em; margin: 0 auto 18px; max-width: 15em; font-weight: 600; }
+  .hero p.lead { font-size: clamp(17px, 2.2vw, 20px); color: var(--soft); max-width: 34em; margin: 0 auto 30px; }
+  .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 12px; font-weight: 600; font-size: 16px; text-decoration: none; border: 1px solid transparent; }
+  .btn.primary { background: linear-gradient(180deg, var(--crab-2), var(--crab)); color: #fff; box-shadow: 0 6px 18px -8px rgba(226, 69, 42, .7); }
+  .btn.primary:hover { filter: brightness(1.05); }
+  .btn.ghost { border-color: var(--line); background: var(--card); }
+  .btn.ghost:hover { border-color: #cfc7b6; }
+  .note { margin-top: 14px; font-size: 14px; color: var(--soft); }
+
+  .shot { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 30px 60px -30px rgba(40, 30, 20, .45), 0 0 0 1px rgba(40, 30, 20, .08); background: var(--night); }
+  .hero .shot { margin-top: 44px; }
+
+  section { padding: 72px 0 0; }
+  h2 { font-size: clamp(26px, 3.6vw, 36px); line-height: 1.25; margin: 0 0 10px; font-weight: 600; text-align: center; }
+  .sub { text-align: center; color: var(--soft); margin: 0 auto 36px; max-width: 36em; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 22px 16px; }
+  .card h3 { margin: 0 0 8px; font-size: 18px; }
+  .card ul { margin: 0; padding-left: 1.15em; color: var(--soft); font-size: 15.5px; }
+  .card li { margin: 5px 0; }
+  .card li::marker { color: var(--crab); }
+
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 20px; }
+
+  .privacy { background: var(--night); color: #f3ede2; border-radius: 22px; padding: 44px 40px; }
+  .privacy h2 { text-align: left; }
+  .privacy p { color: #b9b1a3; margin: 0 0 20px; max-width: 40em; }
+  .privacy ul { margin: 0 0 26px; padding-left: 1.15em; }
+  .privacy li { margin: 7px 0; }
+  .privacy li::marker { color: var(--crab-2); }
+  .privacy a.more { color: var(--crab-2); font-weight: 600; text-decoration: none; }
+  .privacy a.more:hover { text-decoration: underline; }
+
+  ol.steps { max-width: 620px; margin: 0 auto; padding-left: 1.3em; }
+  ol.steps li { margin: 8px 0; }
+  code { font: 14.5px/1 ui-monospace, "SF Mono", Menlo, monospace; background: #f0ebdf; padding: 3px 6px; border-radius: 5px; }
+
+  footer { margin-top: 88px; padding: 28px 0 56px; border-top: 1px solid var(--line); color: var(--soft); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+  footer .grow { margin-right: auto; }
+
+  @media (max-width: 640px) {
+    nav a.hide-s { display: none; }
+    .privacy { padding: 32px 24px; }
+    section { padding-top: 56px; }
+  }
+</style>
+<script>
+  // Chinese for Chinese browsers, English for everyone else; #en / #zh overrides and is kept in the address.
+  (function () {
+    var h = location.hash.replace('#', '');
+    var en = h === 'en' || (h !== 'zh' && !/^zh\b/i.test(navigator.language || ''));
+    document.documentElement.lang = en ? 'en' : 'zh-CN';
+    if (en) document.title = 'ClipCrab — Clip any article to a beautiful PDF';
+  })();
+</script>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <a class="brand" href="./"><img src="assets/icon.svg" alt="">ClipCrab</a>
+  <nav>
+    <a class="hide-s" href="#features"><span class="zh">功能</span><span class="en">Features</span></a>
+    <a class="hide-s" href="privacy.html"><span class="zh">隐私政策</span><span class="en">Privacy</span></a>
+    <a href="https://github.com/ihou/clipcrab">GitHub</a>
+    <button class="lang" id="lang" type="button"><span class="zh">English</span><span class="en">中文</span></button>
+  </nav>
+</header>
+
+<main>
+<div class="hero">
+  <h1 class="serif"><span class="zh">网页正文，一键成为漂亮的 PDF</span><span class="en">Any article, one click, a beautiful PDF</span></h1>
+  <p class="lead">
+    <span class="zh">点一下工具栏里的小螃蟹，它会在页面上锁定正文，把广告、侧栏和弹窗留在原地，再把内容排成一页页可以直接打印的版面。</span>
+    <span class="en">Click the little crab in your toolbar. It locks onto the article, leaves the ads, sidebars and pop-ups behind, and sets the text on pages that are ready to print.</span>
+  </p>
+  <div class="cta">
+    <a class="btn primary" href="#install"><span class="zh">安装 ClipCrab</span><span class="en">Install ClipCrab</span></a>
+    <a class="btn ghost" href="https://github.com/ihou/clipcrab"><span class="zh">在 GitHub 查看源码</span><span class="en">View source on GitHub</span></a>
+  </div>
+  <p class="note"><span class="zh">Chrome 扩展 · 开源 · 不需要账号</span><span class="en">Chrome extension · open source · no account needed</span></p>
+  <img class="shot zh" src="assets/zh/2-typeset.webp" width="1280" height="800" alt="ClipCrab 把文章排成干净的版面">
+  <img class="shot en" src="assets/en/2-typeset.webp" width="1280" height="800" alt="ClipCrab sets an article on clean pages">
+</div>
+
+<section id="features">
+  <h2 class="serif"><span class="zh">好用在哪里</span><span class="en">What makes it good</span></h2>
+  <p class="sub"><span class="zh">不是把网页原样截下来，而是把文章重新排一遍。</span><span class="en">It does not screenshot the page. It typesets the article again.</span></p>
+  <div class="grid">
+    <div class="card">
+      <h3><span class="zh">认得出正文</span><span class="en">It finds the article</span></h3>
+      <ul class="zh"><li>自动识别正文、标题、作者和日期</li><li>专门适配 X、公众号、知乎、掘金、GitHub、Wikipedia 和各类文档站</li><li>识别不准时可以手动框选，或只剪藏选中的一段</li></ul>
+      <ul class="en"><li>Detects the text, title, author and date</li><li>Dedicated support for X, GitHub, Stack Overflow, Wikipedia, Substack, docs sites and major Chinese platforms</li><li>Pick regions by hand, or clip just a selection</li></ul>
+    </div>
+    <div class="card">
+      <h3><span class="zh">排得好看</span><span class="en">It looks good on paper</span></h3>
+      <ul class="zh"><li>五套版式：书卷、清简、杂志、学术、夜读</li><li>字体、字号、行距、纸张、边距、图片大小都能调</li><li>可选页眉页码、目录，链接地址列在文末</li></ul>
+      <ul class="en"><li>Five themes: Paper, Clean, Magazine, Academic, Night</li><li>Font, size, leading, paper, margins and image size</li><li>Optional header and page numbers, contents, link list</li></ul>
+    </div>
+    <div class="card">
+      <h3><span class="zh">改得顺手</span><span class="en">It is easy to tidy</span></h3>
+      <ul class="zh"><li>指向任意段落，一键删除它，或它之前、之后的全部</li><li>删错了随时撤销</li><li>标题和正文可以直接修改</li></ul>
+      <ul class="en"><li>Point at a paragraph to remove it, or everything above or below</li><li>Undo any time</li><li>Edit the title and text in place</li></ul>
+    </div>
+    <div class="card">
+      <h3><span class="zh">不止 PDF</span><span class="en">More than PDF</span></h3>
+      <ul class="zh"><li>导出 Markdown、HTML，或复制纯文本</li><li>本地剪藏库，可搜索、重新打开、再次导出</li><li>快捷键 <code>Alt+Shift+S</code> 剪藏当前页</li></ul>
+      <ul class="en"><li>Export Markdown or HTML, or copy plain text</li><li>A searchable local library of what you saved</li><li><code>Alt+Shift+S</code> clips the current page</li></ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="gallery zh">
+    <img class="shot" loading="lazy" src="assets/zh/1-recognise.webp" width="1280" height="800" alt="一键识别正文">
+    <img class="shot" loading="lazy" src="assets/zh/3-remove.webp" width="1280" height="800" alt="删除不需要的段落">
+    <img class="shot" loading="lazy" src="assets/zh/4-themes.webp" width="1280" height="800" alt="五套版式">
+    <img class="shot" loading="lazy" src="assets/zh/5-library.webp" width="1280" height="800" alt="本地剪藏库">
+  </div>
+  <div class="gallery en">
+    <img class="shot" loading="lazy" src="assets/en/1-recognise.webp" width="1280" height="800" alt="One click finds the article">
+    <img class="shot" loading="lazy" src="assets/en/3-remove.webp" width="1280" height="800" alt="Remove what you do not need">
+    <img class="shot" loading="lazy" src="assets/en/4-themes.webp" width="1280" height="800" alt="Five themes">
+    <img class="shot" loading="lazy" src="assets/en/5-library.webp" width="1280" height="800" alt="A local library">
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="privacy">
+    <h2 class="serif"><span class="zh">你剪藏的东西，只在你自己的电脑里</span><span class="en">What you clip stays on your computer</span></h2>
+    <p><span class="zh">ClipCrab 没有服务器，也没有账号。识别、排版、剪藏库全部在浏览器里完成。</span><span class="en">ClipCrab has no server and no accounts. Detection, typesetting and the library all run inside your browser.</span></p>
+    <ul class="zh"><li>不上传任何内容，不统计使用情况，没有广告</li><li>平时没有任何网站的访问权限，只在你点击图标时读取当前页面</li><li>源码全部公开，可以自己检查</li></ul>
+    <ul class="en"><li>Nothing is uploaded, no analytics, no ads</li><li>No access to any site until you click the icon, and then only the current page</li><li>The source is open, so you can check for yourself</li></ul>
+    <a class="more" href="privacy.html"><span class="zh">阅读隐私政策 →</span><span class="en">Read the privacy policy →</span></a>
+  </div>
+</section>
+
+<section id="install">
+  <h2 class="serif"><span class="zh">安装</span><span class="en">Install</span></h2>
+  <p class="sub"><span class="zh">Chrome 应用商店版本即将上线。在那之前，可以从源码安装，两分钟就好。</span><span class="en">The Chrome Web Store version is on its way. Until then, installing from source takes two minutes.</span></p>
+  <ol class="steps zh">
+    <li>从 <a href="https://github.com/ihou/clipcrab">GitHub</a> 下载源码（Code → Download ZIP）并解压</li>
+    <li>在 Chrome 打开 <code>chrome://extensions</code>，打开右上角的「开发者模式」</li>
+    <li>点「加载已解压的扩展程序」，选择解压后的目录</li>
+    <li>把小螃蟹固定到工具栏，打开一篇文章，点它</li>
+  </ol>
+  <ol class="steps en">
+    <li>Download the source from <a href="https://github.com/ihou/clipcrab">GitHub</a> (Code → Download ZIP) and unzip it</li>
+    <li>Open <code>chrome://extensions</code> in Chrome and turn on Developer mode</li>
+    <li>Click "Load unpacked" and choose the unzipped folder</li>
+    <li>Pin the crab to your toolbar, open an article and click it</li>
+  </ol>
+</section>
+</main>
+
+<footer>
+  <span class="grow">ClipCrab · <span class="zh">MIT 许可证开源</span><span class="en">open source under the MIT License</span></span>
+  <a href="privacy.html"><span class="zh">隐私政策</span><span class="en">Privacy policy</span></a>
+  <a href="https://github.com/ihou/clipcrab/issues"><span class="zh">反馈问题</span><span class="en">Report an issue</span></a>
+  <a href="https://github.com/ihou/clipcrab">GitHub</a>
+</footer>
+
+</div>
+<script>
+  document.getElementById('lang').addEventListener('click', function () {
+    var en = document.documentElement.lang !== 'en';
+    document.documentElement.lang = en ? 'en' : 'zh-CN';
+    document.title = en ? 'ClipCrab — Clip any article to a beautiful PDF' : 'ClipCrab — 网页正文，一键成为漂亮的 PDF';
+    history.replaceState(null, '', en ? '#en' : '#zh');
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "extName": { "message": "ClipCrab — Clip any article to a beautiful PDF" },
+  "extDesc": { "message": "Clip any article — X posts and threads, blogs, docs, Q&A — into a clean, beautifully typeset PDF or Markdown. All on your device." },
+  "actionTitle": { "message": "Clip this page with ClipCrab (Alt+Shift+S)" },
+  "cmdClip": { "message": "Clip the current page" },
+  "menuPage": { "message": "Clip this page with ClipCrab" },
+  "menuSelection": { "message": "Clip the selection with ClipCrab" },
+  "menuPick": { "message": "Pick regions to clip" },
+  "menuLibrary": { "message": "Open the library" }
+}

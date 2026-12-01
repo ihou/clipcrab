@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="paper" data-boot>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClipCrab</title>
+<link rel="icon" href="../../icons/icon32.png">
+<link rel="stylesheet" href="doc.css">
+<link rel="stylesheet" href="reader.css">
+<style id="page-style"></style>
+</head>
+<body>
+
+<div id="backdrop" data-ui></div>
+
+<!-- ─────────────── top bar ─────────────── -->
+<header id="bar" data-ui>
+  <div class="bar-id">
+    <span class="mark" id="mark" aria-hidden="true"></span>
+    <div class="bar-text">
+      <div class="bar-title" id="bar-title"></div>
+      <div class="bar-sub" id="bar-sub"></div>
+    </div>
+  </div>
+
+  <div class="bar-actions">
+    <button class="chip" id="chip-mode" hidden></button>
+    <button class="icon-btn" id="btn-undo" data-tip="undo" disabled>
+      <svg viewBox="0 0 24 24"><path d="M9 7 4.5 11.5 9 16"/><path d="M5 11.5h9a5.5 5.5 0 0 1 0 11h-3" transform="translate(0 -3)"/></svg>
+    </button>
+    <button class="icon-btn" id="btn-edit" data-tip="edit">
+      <svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>
+    </button>
+    <button class="icon-btn" id="btn-pick" data-tip="pick">
+      <svg viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="m10 9.5 6.5 2.6-2.8 1.1-1.1 2.8z" fill="currentColor" stroke-width="1"/></svg>
+    </button>
+    <div class="menu-wrap">
+      <button class="icon-btn" id="btn-more" data-tip="more" aria-haspopup="menu">
+        <svg viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="18.5" cy="12" r="1.4" fill="currentColor"/></svg>
+      </button>
+      <div class="menu" id="menu" role="menu" hidden>
+        <button role="menuitem" data-act="copy-md"><span data-i18n="m.copyMd"></span><kbd>⇧⌘C</kbd></button>
+        <button role="menuitem" data-act="save-md"><span data-i18n="m.saveMd"></span></button>
+        <button role="menuitem" data-act="save-html"><span data-i18n="m.saveHtml"></span></button>
+        <button role="menuitem" data-act="copy-text"><span data-i18n="m.copyText"></span></button>
+        <hr>
+        <button role="menuitem" data-act="open-tab" id="act-open-tab"><span data-i18n="m.openTab"></span></button>
+        <button role="menuitem" data-act="library"><span data-i18n="m.library"></span></button>
+        <button role="menuitem" data-act="open-source"><span data-i18n="m.source"></span></button>
+        <button role="menuitem" data-act="fix-img" id="act-fix-img" hidden><span data-i18n="m.fixImg"></span></button>
+        <hr>
+        <button role="menuitem" data-act="keys"><span data-i18n="m.keys"></span><kbd>?</kbd></button>
+      </div>
+    </div>
+    <span class="bar-sep"></span>
+    <button class="icon-btn" id="btn-panel" data-tip="style" aria-pressed="true">
+      <svg viewBox="0 0 24 24"><path d="M3.5 18 8 6h1.5L14 18M5.2 14h7.1" /><path d="M20.5 18v-5.2a2.3 2.3 0 0 0-2.3-2.3h-.6a2.2 2.2 0 0 0-2 1.3M20.5 14.5h-2.8a1.9 1.9 0 0 0 0 3.8h.5a2.3 2.3 0 0 0 2.3-2.3"/></svg>
+    </button>
+    <button class="primary" id="btn-save">
+      <span class="primary-fill" id="save-fill"></span>
+      <svg viewBox="0 0 24 24" class="primary-ico"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
+      <span class="primary-label" id="save-label"></span>
+      <kbd id="save-kbd">⌘P</kbd>
+    </button>
+    <button class="icon-btn" id="btn-close" data-tip="close">
+      <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ─────────────── the page ─────────────── -->
+<main id="stage">
+  <div id="sheet-wrap">
+    <div id="sheet" class="sheet">
+      <article id="doc" class="doc">
+        <header class="doc-head" id="doc-head">
+          <div class="doc-kicker"><img id="doc-favicon" alt="" width="16" height="16" referrerpolicy="no-referrer"><span id="doc-site"></span></div>
+          <h1 class="doc-title" id="doc-title" spellcheck="false"></h1>
+          <p class="doc-dek" id="doc-dek" hidden></p>
+          <div class="doc-meta" id="doc-meta"></div>
+        </header>
+        <nav class="doc-toc" id="doc-toc" hidden></nav>
+        <div class="doc-body" id="content"></div>
+        <section class="doc-notes" id="doc-notes" hidden></section>
+        <footer class="doc-foot" id="doc-foot"></footer>
+      </article>
+    </div>
+  </div>
+</main>
+
+<!-- ─────────────── style panel ─────────────── -->
+<aside id="panel" data-ui>
+  <section>
+    <h3 data-i18n="p.theme"></h3>
+    <div class="themes" id="themes"></div>
+  </section>
+
+  <section>
+    <h3 data-i18n="p.type"></h3>
+    <div class="seg" id="seg-font" data-key="font">
+      <button data-v="auto" data-i18n="p.fontAuto"></button>
+      <button data-v="serif" data-i18n="p.fontSerif"></button>
+      <button data-v="sans" data-i18n="p.fontSans"></button>
+      <button data-v="kai" data-i18n="p.fontKai"></button>
+    </div>
+    <label class="slider">
+      <span data-i18n="p.size"></span>
+      <input type="range" id="rng-size" min="12" max="24" step="0.5">
+      <output id="out-size"></output>
+    </label>
+    <label class="slider">
+      <span data-i18n="p.leading"></span>
+      <input type="range" id="rng-leading" min="1.3" max="2.3" step="0.05">
+      <output id="out-leading"></output>
+    </label>
+  </section>
+
+  <section>
+    <h3 data-i18n="p.page"></h3>
+    <div class="seg" id="seg-paper" data-key="paper">
+      <button data-v="a4">A4</button>
+      <button data-v="letter">Letter</button>
+      <button data-v="a5">A5</button>
+      <button data-v="long" data-i18n="p.long"></button>
+    </div>
+    <div class="seg" id="seg-margin" data-key="margin">
+      <button data-v="narrow" data-i18n="p.mNarrow"></button>
+      <button data-v="normal" data-i18n="p.mNormal"></button>
+      <button data-v="wide" data-i18n="p.mWide"></button>
+    </div>
+  </section>
+
+  <section>
+    <h3 data-i18n="p.content"></h3>
+    <div class="seg" id="seg-img" data-key="img">
+      <button data-v="full" data-i18n="p.imgFull"></button>
+      <button data-v="medium" data-i18n="p.imgMedium"></button>
+      <button data-v="small" data-i18n="p.imgSmall"></button>
+      <button data-v="none" data-i18n="p.imgNone"></button>
+    </div>
+    <label class="switch"><span data-i18n="p.meta"></span><input type="checkbox" data-key="meta"><i></i></label>
+    <label class="switch"><span data-i18n="p.toc"></span><input type="checkbox" data-key="toc"><i></i></label>
+    <label class="switch"><span data-i18n="p.pageNo"></span><input type="checkbox" data-key="pageNo"><i></i></label>
+    <label class="switch"><span data-i18n="p.notes"></span><input type="checkbox" data-key="notes"><i></i></label>
+    <label class="switch"><span data-i18n="p.justify"></span><input type="checkbox" data-key="justify"><i></i></label>
+    <label class="switch"><span data-i18n="p.keepBg"></span><input type="checkbox" data-key="keepBg"><i></i></label>
+  </section>
+
+  <button class="ghost" id="btn-reset" data-i18n="p.reset"></button>
+</aside>
+
+<!-- ─────────────── floating bits ─────────────── -->
+<div id="tools" data-ui hidden>
+  <button id="tool-del" data-tip="t.del"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l.8 12h8.4L17 7M10.5 10.5v5.5M13.5 10.5v5.5"/></svg></button>
+  <button id="tool-above" data-tip="t.above"><svg viewBox="0 0 24 24"><path d="M5 18.5h14M12 14V5m0 0L8 9m4-4 4 4"/></svg></button>
+  <button id="tool-below" data-tip="t.below"><svg viewBox="0 0 24 24"><path d="M5 5.5h14M12 10v9m0 0-4-4m4 4 4-4"/></svg></button>
+</div>
+<div id="tip" data-ui role="tooltip" hidden></div>
+<div id="toast" data-ui role="status" aria-live="polite" hidden></div>
+
+<div id="sheet-keys" class="modal" data-ui hidden>
+  <div class="modal-card">
+    <h2 data-i18n="k.title"></h2>
+    <dl id="keys-list"></dl>
+    <button class="ghost" data-close data-i18n="k.close"></button>
+  </div>
+</div>
+
+<div id="guide" class="modal" data-ui hidden>
+  <div class="modal-card guide-card">
+    <div class="guide-art" aria-hidden="true">
+      <div class="guide-row"><span data-i18n="g.dest"></span><b data-i18n="g.destValue"></b></div>
+      <div class="guide-row dim"><span data-i18n="g.pages"></span><b data-i18n="g.all"></b></div>
+      <div class="guide-btn" data-i18n="g.save"></div>
+    </div>
+    <h2 data-i18n="g.title"></h2>
+    <p data-i18n="g.body"></p>
+    <button class="primary solid" id="guide-go"><span class="primary-label" data-i18n="g.go"></span></button>
+  </div>
+</div>
+
+<script src="../core/i18n.js"></script>
+<script src="../core/crab.js"></script>
+<script src="../core/store.js"></script>
+<script src="../core/sanitize.js"></script>
+<script src="markdown.js"></script>
+<script src="reader.js"></script>
+</body>
+</html>
