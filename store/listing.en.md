@@ -19,7 +19,7 @@ Click the little crab in the toolbar. It locks onto the article, leaves the ads,
 
 ■ It finds the article
 · Detects the main text, title, author and date automatically
-· Dedicated support for popular sites: X (articles, posts and threads), GitHub, Stack Overflow, Wikipedia, Hacker News, Substack, documentation sites, and major Chinese platforms such as WeChat articles and Zhihu
+· Not only classic articles: social posts and threads, Q&A pages and documentation are recognised too
 · If the guess is off, pick the regions to keep by hand, or select some text first and clip only that
 
 ■ It looks good on paper
