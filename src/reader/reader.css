@@ -88,7 +88,10 @@ html.is-in #bar { transform: translate(-50%, 0); opacity: 1; }
 .primary-fill { position: absolute; inset: 0; width: 0; background: rgba(255, 255, 255, .22); transition: width .25s ease; pointer-events: none; }
 .primary > :not(.primary-fill) { position: relative; }
 .primary.is-busy { pointer-events: none; }
-.primary.is-busy .primary-ico { animation: spin 0.9s linear infinite; }
+/* while busy, the download arrow gives way to a loading ring (spinning the arrow itself read as a glitch) */
+.primary-spin { display: none; }
+.primary.is-busy .primary-idle { display: none; }
+.primary.is-busy .primary-spin { display: block; animation: spin 0.8s linear infinite; }
 .primary.is-done { background: linear-gradient(180deg, #35b36b, #23924f); box-shadow: 0 1px 0 rgba(255, 255, 255, .28) inset, 0 0 0 1px rgba(0, 0, 0, .2), 0 6px 18px -4px rgba(40, 170, 100, .5); }
 @keyframes spin { to { transform: rotate(360deg); } }
 
