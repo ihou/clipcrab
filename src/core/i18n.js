@@ -26,7 +26,7 @@
     'pick.keys': '↑ ↓ 调整范围　Enter 完成　Esc 取消',
     'pick.done': '完成', 'pick.cancel': '取消', 'pick.empty': '先点选至少一个区域',
     // reader · bar
-    'tip.undo': '撤销', 'tip.edit': '编辑文字', 'tip.pick': '重新框选区域', 'tip.more': '更多', 'tip.style': '排版面板', 'tip.close': '关闭',
+    'tip.undo': '撤销', 'tip.edit': '编辑文字', 'tip.pick': '重新框选区域', 'tip.more': '更多', 'tip.md': '下载 .md 文件 · {k} 复制为 Markdown', 'tip.style': '排版面板', 'tip.close': '关闭',
     'tip.t.del': '删除这一块', 'tip.t.above': '删除此处以上的全部', 'tip.t.below': '删除此处以下的全部',
     'save': '保存 PDF', 'save.images': '载入图片 {a}/{b}', 'save.preparing': '正在排版…', 'save.done': '已交给打印',
     'chip.selection': '仅选中内容 · 改为全文', 'chip.picked': '框选内容 · 改为自动识别',
@@ -87,7 +87,7 @@
     'pick.hint': 'Click the parts you want to keep',
     'pick.keys': '↑ ↓ resize　Enter done　Esc cancel',
     'pick.done': 'Done', 'pick.cancel': 'Cancel', 'pick.empty': 'Pick at least one region first',
-    'tip.undo': 'Undo', 'tip.edit': 'Edit text', 'tip.pick': 'Pick regions again', 'tip.more': 'More', 'tip.style': 'Style panel', 'tip.close': 'Close',
+    'tip.undo': 'Undo', 'tip.edit': 'Edit text', 'tip.pick': 'Pick regions again', 'tip.more': 'More', 'tip.md': 'Download a .md file · {k} copies Markdown', 'tip.style': 'Style panel', 'tip.close': 'Close',
     'tip.t.del': 'Remove this block', 'tip.t.above': 'Remove everything above', 'tip.t.below': 'Remove everything below',
     'save': 'Save PDF', 'save.images': 'Loading images {a}/{b}', 'save.preparing': 'Typesetting…', 'save.done': 'Sent to print',
     'chip.selection': 'Selection only · use full article', 'chip.picked': 'Picked regions · detect automatically',

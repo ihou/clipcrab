@@ -528,6 +528,12 @@
     toast(t('toast.saved', { f: name }), { ok: true });
   }
 
+  function saveMarkdown() {
+    if (!clip) return;
+    download(fileTitle() + '.md', F.toMarkdown(el.content, exportMeta()), 'text/markdown;charset=utf-8');
+    keepInLibrary();
+  }
+
   async function exportHtml() {
     let css = '';
     try { css = await (await fetch('doc.css')).text(); } catch { css = ''; }
@@ -703,6 +709,7 @@ ${el.pageStyle.textContent}
     $('#backdrop').addEventListener('click', close);
     el.stage.addEventListener('mousedown', (e) => { if (embedded && (e.target === el.stage || e.target.id === 'sheet-wrap')) close(); });
     el.save.addEventListener('click', savePdf);
+    $('#btn-md').addEventListener('click', saveMarkdown);
     el.undo.addEventListener('click', undo);
     $('#btn-edit').addEventListener('click', () => { setEditing(!editing); if (!editing) toast(t('toast.editOff'), { timeout: 1800 }); });
     $('#btn-pick').addEventListener('click', () => post('pick'));
@@ -719,7 +726,7 @@ ${el.pageStyle.textContent}
       const name = fileTitle();
       switch (b.dataset.act) {
         case 'copy-md': copy(F.toMarkdown(el.content, exportMeta())); keepInLibrary(); break;
-        case 'save-md': download(name + '.md', F.toMarkdown(el.content, exportMeta()), 'text/markdown;charset=utf-8'); keepInLibrary(); break;
+        case 'save-md': saveMarkdown(); break;
         case 'save-html': download(name + '.html', await exportHtml(), 'text/html;charset=utf-8'); keepInLibrary(); break;
         case 'copy-text': copy(`${el.title.textContent.trim()}\n\n${el.content.innerText.trim()}\n\n${clip.url}`); break;
         case 'open-tab': await keepTransit(); chrome.runtime.sendMessage({ type: 'clipcrab:open-reader', id: clip.id }); break;
@@ -852,6 +859,7 @@ ${el.pageStyle.textContent}
     root.lang = F.lang === 'zh' ? 'zh-CN' : 'en';
     root.classList.toggle('is-tab', !embedded);
     $('#save-kbd').textContent = MOD + 'P';
+    $('#btn-md').dataset.tipRaw = t('tip.md', { k: '⇧' + MOD + 'C' });
     el.saveLabel.textContent = t('save');
     for (const k of $$('.menu kbd')) k.textContent = k.textContent.replace('⌘', MOD.trim() === 'Ctrl' ? 'Ctrl ' : '⌘');
     if (!embedded) $('#act-open-tab').hidden = true;
